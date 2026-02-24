@@ -1,0 +1,83 @@
+# Core FastAPI and web framework
+fastapi==0.116.0
+uvicorn==0.35.0
+starlette==0.46.2
+python-multipart==0.0.20
+websockets==13.0
+
+# Database and MongoDB
+motor==3.7.1
+pymongo==4.13.2
+
+# Authentication and security
+python-jose==3.5.0
+PyJWT==2.10.1
+bcrypt==4.3.0
+python-dotenv==1.1.1
+
+# Data validation and models
+pydantic==2.11.7
+pydantic_core==2.33.2
+email-validator==2.2.0
+
+# HTTP and API clients
+httpx==0.27.2
+aiohttp==3.12.13
+requests==2.32.4
+
+# Supabase integration
+supabase==2.16.0
+postgrest==1.1.1
+storage3==0.12.0
+gotrue==2.12.3
+realtime==2.5.3
+
+# AI and machine learning
+groq==0.30.0
+numpy==1.26.4
+scipy==1.16.0
+opencv-python==4.9.0.80
+ultralytics==8.1.28
+tensorflow==2.15.0
+deepface==0.0.75
+huggingface-hub==0.24.0
+
+# Audio processing
+SpeechRecognition==3.14.3
+pydub==0.25.1
+aiofiles==24.1.0
+sounddevice==0.4.6
+noisereduce==3.0.3
+
+# Image processing
+Pillow==11.0.0
+
+# Document processing
+python-docx==1.2.0
+openpyxl==3.1.5
+lxml==6.0.0
+
+# Utilities
+python-dateutil==2.9.0.post0
+tenacity==9.1.2
+tqdm==4.67.1
+joblib==1.5.1
+
+# Development and CLI tools
+typer==0.16.0
+rich==14.0.0
+rich-toolkit==0.14.8
+watchfiles==1.1.0
+
+# Additional dependencies
+typing_extensions==4.14.1
+typing-inspection==0.4.1
+urllib3==2.5.0
+certifi==2025.6.15
+idna==3.10
+sniffio==1.3.1
+anyio==4.9.0
+attrs==25.3.0
+annotated-types==0.7.0
+torch==2.0.1
+torchvision==0.15.2

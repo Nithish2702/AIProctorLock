@@ -1,0 +1,442 @@
+﻿<Window x:Class="HRInterview.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:seb="clr-namespace:HRInterview"
+        xmlns:local="clr-namespace:HRInterview"
+        Title="AI ProctorLock"
+        Loaded="MainWindow_Loaded"
+        KeyDown="Window_KeyDown"
+        Height="800" Width="1000"
+        MinHeight="700" MinWidth="900"
+        Background="#F0F2F5"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        Topmost="True">
+
+    <Window.Resources>
+        <!-- Button Styles -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#F44336"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D32F2F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ListBox Styles -->
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#E0E0E0"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Margin="{TemplateBinding Margin}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="ListBoxItem.Unloaded">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation 
+                                            Storyboard.TargetName="border"
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="1" To="0" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- TextBlock Styles -->
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1A237E"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="SubHeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="#546E7A"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <!-- Icon Style -->
+        <Style x:Key="IconStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Foreground" Value="#2196F3"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Pre-Exam Screen -->
+        <Grid x:Name="preExamGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header Section -->
+            <Border Grid.Row="0" Background="#1A237E" Padding="30,10">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,10">
+                    <Image Source="pack://application:,,,/Assets/Untitled design (2).png" Width="120" Height="120" Margin="0,0,24,0"/>
+                    <TextBlock Text="AI ProctorLock"
+                               Foreground="White"
+                               FontSize="26"
+                               FontWeight="Black"
+                               VerticalAlignment="Center"
+                               Margin="0,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Main Content -->
+            <ScrollViewer Grid.Row="1" Margin="30,10">
+                <StackPanel>
+                    <!-- Info Card -->
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                <TextBlock Text="&#xE946;" Style="{StaticResource IconStyle}"/>
+                                <TextBlock Text="System Information" Style="{StaticResource HeaderText}"/>
+                            </StackPanel>
+                            <TextBlock Text="All applications not on the whitelist will be closed before and during the exam. The following applications need to be closed:"
+                                       Foreground="#546E7A" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Warning Card -->
+                    <Border Grid.Row="1" Background="#FFF3E0" BorderBrush="#FFE0B2" 
+                            BorderThickness="1" CornerRadius="8" Margin="0,0,0,20" Padding="20">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE946;" Style="{StaticResource IconStyle}" Foreground="#FF9800"/>
+                            <TextBlock x:Name="warningMessage" FontWeight="SemiBold" 
+                                       Foreground="#E65100" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Applications Card -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                <TextBlock Text="&#xE8F3;" Style="{StaticResource IconStyle}"/>
+                                <TextBlock Text="Running Applications" Style="{StaticResource SubHeaderText}"/>
+                            </StackPanel>
+
+                            <ListBox x:Name="runningAppsList" Grid.Row="1">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Margin" Value="0,4"/>
+                                        <Setter Property="Padding" Value="15"/>
+                                        <Setter Property="Background" Value="White"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="border" 
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="#E0E0E0"
+                                                            BorderThickness="1"
+                                                            CornerRadius="6"
+                                                            Margin="{TemplateBinding Margin}"
+                                                            Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <EventTrigger RoutedEvent="ListBoxItem.Unloaded">
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation 
+                                                                        Storyboard.TargetName="border"
+                                                                        Storyboard.TargetProperty="Opacity"
+                                                                        From="1" To="0" Duration="0:0:0.3">
+                                                                        <DoubleAnimation.EasingFunction>
+                                                                            <CubicEase EasingMode="EaseOut"/>
+                                                                        </DoubleAnimation.EasingFunction>
+                                                                    </DoubleAnimation>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#F5F5F5"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer Section -->
+            <Border Grid.Row="2" Background="White" BorderBrush="#E0E0E0" 
+                    BorderThickness="0,1,0,0" Padding="30,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Close All Apps" Style="{StaticResource DangerButton}" 
+                            Width="140" Height="45" Margin="0,0,10,0" 
+                            Click="CloseAllButton_Click"/>
+                    <Button Content="Refresh List" Style="{StaticResource ActionButton}"
+                            Width="130" Height="45" Margin="0,0,10,0" 
+                            Click="RefreshButton_Click"/>
+                    <Button x:Name="startExamButton" Content="Start Exam" 
+                            Style="{StaticResource ActionButton}"
+                            Width="130" Height="45" 
+                            IsEnabled="False" Click="StartExam_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Exam Mode Screen -->
+        <Grid x:Name="examGrid" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#1A237E" Padding="20,10">
+                <StackPanel>
+                    <TextBlock Text="AI ProctorLock" 
+                               Foreground="White" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock Text="Exam Mode" 
+                               Foreground="#B3E5FC" FontSize="16" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1" Margin="30,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Status message for background app closing -->
+                <Border x:Name="statusMessage" 
+                        Grid.Row="0"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,10" 
+                        Padding="15,8"
+                        Background="#FFF3E0" 
+                        BorderBrush="#FFE0B2" 
+                        BorderThickness="1"
+                        CornerRadius="8" 
+                        Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE946;" Style="{StaticResource IconStyle}" 
+                                   Foreground="#FF9800"/>
+                        <TextBlock x:Name="statusText" FontWeight="SemiBold" 
+                                   Foreground="#E65100" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Exam Mode Login and Camera -->
+                <StackPanel Grid.Row="1" Margin="0,10" HorizontalAlignment="Center">
+                    <!-- Login Card -->
+                    <Border Style="{StaticResource CardStyle}" 
+                            MaxWidth="350" 
+                            MinHeight="350"
+                            Padding="30,30"
+                            Margin="0,0,0,20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="0,0,0,20">
+                                <TextBlock Text="&#xE77B;" Style="{StaticResource IconStyle}"/>
+                                <TextBlock Text="User Login" Style="{StaticResource HeaderText}"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Registered email ID" 
+                                       Margin="0,0,0,5"
+                                       FontSize="14"/>
+                            <TextBox x:Name="userIdTextBox" 
+                                     Width="250" 
+                                     Height="35"
+                                     Margin="0,0,0,20"
+                                     FontSize="14"
+                                     Padding="5"
+                                     KeyDown="UserIdTextBox_KeyDown"/>
+
+                            <TextBlock Text="Password"
+                                       Margin="0,0,0,5"
+                                       FontSize="14"/>
+                            <Grid Width="250" Height="35" Margin="0,0,0,30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" 
+                                        Background="White" 
+                                        BorderBrush="#E0E0E0" 
+                                        BorderThickness="1" 
+                                        CornerRadius="4">
+                                    <Grid>
+                                        <PasswordBox x:Name="passwordBox" 
+                                                    FontSize="14"
+                                                    Padding="5,5,40,5"
+                                                    BorderThickness="0"/>
+                                        <TextBox x:Name="passwordTextBox"
+                                                FontSize="14"
+                                                Padding="5,5,40,5"
+                                                BorderThickness="0"
+                                                Visibility="Collapsed"
+                                                TextChanged="PasswordTextBox_TextChanged"/>
+                                        <Button x:Name="togglePasswordButton"
+                                                Grid.Column="1"
+                                                Width="35"
+                                                Height="35"
+                                                HorizontalAlignment="Right"
+                                                Click="TogglePasswordButton_Click"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <TextBlock Text="&#xE7B3;"
+                                                       FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="16"
+                                                       Foreground="#666666"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <Button Content="Login"
+                                    Style="{StaticResource ActionButton}"
+                                    Width="250"
+                                    Height="45"
+                                    FontSize="14"
+                                    Click="LoginButton_Click"/>
+
+                            <TextBlock x:Name="errorMessage"
+                                       Foreground="Red"
+                                       TextWrapping="Wrap"
+                                       Margin="0,20,0,0"
+                                       FontSize="14"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Camera Preview Card (Initially Hidden) -->
+                    <Border x:Name="cameraPreviewContainer"
+                            Style="{StaticResource CardStyle}"
+                            Margin="0"
+                            Visibility="Collapsed"
+                            MaxWidth="600"
+                            MinHeight="0"
+                            Padding="0">
+                        <!-- No StackPanel or content here -->
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Admin Section at Bottom - COMMENTED OUT -->
+            <!-- <Border x:Name="adminBorder"
+                    Grid.Row="2" 
+                    Background="White" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="0,1,0,0" 
+                    Padding="20,15"
+                    Visibility="Visible">
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center">
+                    <TextBlock x:Name="adminText" 
+                              Text="Enter admin password to exit:"
+                              Style="{StaticResource SubHeaderText}"
+                              Margin="0,0,10,0"
+                              Visibility="Visible"/>
+                    <PasswordBox x:Name="adminPasswordBox" 
+                                Width="200"
+                                Margin="0,0,10,0"
+                                KeyDown="AdminPasswordBox_KeyDown"
+                                ToolTip="Enter admin password to exit"
+                                Visibility="Visible"
+                                IsEnabled="True"/>
+                    <Button Content="Exit Exam" 
+                            Style="{StaticResource DangerButton}"
+                            Width="100" 
+                            Height="35" 
+                            Click="ExitButton_Click"
+                            Visibility="Visible"/>
+                </StackPanel>
+            </Border> -->
+        </Grid>
+    </Grid>
+</Window>

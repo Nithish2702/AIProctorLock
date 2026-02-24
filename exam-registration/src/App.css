@@ -1,0 +1,10 @@
+.App {
+  text-align: center;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f6fb;
+  margin: 0;
+  padding: 0;
+}

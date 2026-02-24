@@ -1,0 +1,467 @@
+<Window x:Class="SafeExamBrowser.InstructionPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Exam Instructions" 
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        Topmost="True"
+        ShowInTaskbar="True">
+        
+    
+    <Grid Background="#F0F2F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1A237E" Padding="20,15">
+            <StackPanel>
+                <TextBlock Text="Exam Instructions" 
+                           Foreground="White" 
+                           FontSize="28" 
+                           FontWeight="Bold"/>
+                <TextBlock Text="Please read all instructions carefully before proceeding" 
+                           Foreground="#B3E5FC" 
+                           FontSize="16" 
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" Margin="30,20">
+            <StackPanel>
+                <!-- Camera and Microphone Access Warning -->
+                <Border Background="#FFF3E0" 
+                        BorderBrush="#FFE0B2" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20"
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="⚠️ Camera and Microphone Access Required" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Foreground="#E65100" 
+                                   Margin="0,0,0,10"/> 
+                        <TextBlock TextWrapping="Wrap" Foreground="#E65100">
+                            <Run Text="Before starting the exam, please ensure that:"/>
+                            <LineBreak/>
+                            <Run Text="1. You have granted camera access to the application"/>
+                            <LineBreak/>
+                            <Run Text="2. You have granted microphone access to the application"/>
+                            <LineBreak/>
+                            <Run Text="3. Make sure you are in a quiet and distraction-free environment."/>
+                            <LineBreak/>
+                            <Run Text="4. Make sure you are in a well-lit environment."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- General Instructions Card -->
+                <Border Background="White" 
+                        BorderBrush="#E0E0E0" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="General Instructions" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1A237E" 
+                                   Margin="0,0,0,15"/>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="1. " FontWeight="Bold"/>
+                            <Run Text="The exam consists of 3 sections with a total duration of 2 hours."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="2. " FontWeight="Bold"/>
+                            <Run Text="Each section has a specific time limit and you cannot return to previous sections."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="3. " FontWeight="Bold"/>
+                            <Run Text="You can navigate between questions within the current section using the sidebar."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="4. " FontWeight="Bold"/>
+                            <Run Text="There will be a 3-minute break between sections to help you relax and prepare."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="5. " FontWeight="Bold"/>
+                            <Run Text="The exam will automatically submit when time expires for each section."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="6. " FontWeight="Bold"/>
+                            <Run Text="Do not attempt to close the application or switch to other programs."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="7. " FontWeight="Bold"/>
+                            <Run Text="You can mark questions for review and return to them within the same section."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Technical Instructions Card -->
+                <Border Background="White" 
+                        BorderBrush="#E0E0E0" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Technical Instructions" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1A237E" 
+                                   Margin="0,0,0,15"/>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="1. " FontWeight="Bold"/>
+                            <Run Text="Ensure your webcam is working properly and your face is visible."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="2. " FontWeight="Bold"/>
+                            <Run Text="Keep your face visible to the camera throughout the exam."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="3. " FontWeight="Bold"/>
+                            <Run Text="Do not use any external devices, applications, or browser tabs."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="4. " FontWeight="Bold"/>
+                            <Run Text="Use the 'Mark for Review' feature to flag questions you want to revisit."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="5. " FontWeight="Bold"/>
+                            <Run Text="Use the 'Clear Response' button to reset your answer for the current question."/>
+                        </TextBlock>
+
+                        
+                    </StackPanel>
+                </Border>
+
+                <!-- Section-wise Details Card -->
+                <Border Background="White" 
+                        BorderBrush="#E0E0E0" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Section-wise Details" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1A237E" 
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Section 1 -->
+                        <Expander Header="Section 1: Aptitude Questions" 
+                                  Margin="0,0,0,10" 
+                                  IsExpanded="True">
+                            <StackPanel Margin="20,10,0,0">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Total Questions: 25"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Marks per Question: 1"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Time Allocated: 30 minutes"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Question Type: Multiple Choice Questions (MCQs)"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Instructions: Select the most appropriate answer from the given options."/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Navigation: You can move between questions using Save &amp; Next/Previous buttons or the sidebar."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Section 2 -->
+                        <Expander Header="Section 2: Technical MCQs" 
+                                  Margin="0,0,0,10">
+                            <StackPanel Margin="20,10,0,0">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Total Questions: 25"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Marks per Question: 1"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Time Allocated: 30 minutes"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Question Type: Multiple Choice Questions (MCQs)"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Instructions: Select the most appropriate answer from the given options."/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Navigation: You can move between questions using Save &amp; Next/Previous buttons or the sidebar."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Section 3 -->
+                        <Expander Header="Section 3: Coding Questions" 
+                                  Margin="0,0,0,10">
+                            <StackPanel Margin="20,10,0,0">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Total Questions: 2"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Marks per Question: Variable (based on test cases passed)"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Time Allocated: 1 hour"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Question Type: Programming Problems"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Instructions: Write code to solve the given problems. You can choose your preferred programming language from the available options."/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <Run Text="• " FontWeight="Bold"/>
+                                    <Run Text="Navigation: You can move between the 2 coding questions using Save &amp; Next/Previous buttons or the sidebar."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+
+                <!-- Break Information Card -->
+                <Border Background="#E3F2FD" 
+                        BorderBrush="#90CAF9" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Break Information" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1565C0" 
+                                   Margin="0,0,0,15"/>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="A 3-minute break will be provided between Aptitude and Technical sections."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="A 3-minute break will be provided between Technical and Coding sections."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="During breaks, you can relax, stretch, or prepare for the next section."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="The break timer will automatically countdown and you'll be taken to the next section."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="You cannot return to previous sections once a break has started."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Important Notes Card -->
+                <Border Background="#FFF3E0" 
+                        BorderBrush="#FFE0B2" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Important Notes" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#E65100" 
+                                   Margin="0,0,0,15"/>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="You cannot return to previous sections once completed."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="Each section will automatically submit when its time expires."/>
+                        </TextBlock>
+                        
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="Any attempt to switch windows or use unauthorized applications will be logged."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="Use the sidebar to quickly navigate between questions within the current section."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="Questions marked for review will be highlighted in the sidebar."/>
+                        </TextBlock>
+
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="• " FontWeight="Bold"/>
+                            <Run Text="Ensure you have answered all questions before the section time expires."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Access Verification Card -->
+                <Border Background="White" 
+                        BorderBrush="#E0E0E0" 
+                        BorderThickness="1" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Access Verification" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1A237E" 
+                                   Margin="0,0,0,15"/>
+                        
+                        <CheckBox x:Name="cameraAccessCheckbox" 
+                                 Content="Camera is working and accessible" 
+                                 Margin="0,0,0,10"
+                                 FontSize="16"
+                                 IsEnabled="False"/>
+                        
+                        <CheckBox x:Name="microphoneAccessCheckbox" 
+                                 Content="Microphone is working and accessible" 
+                                 Margin="0,0,0,10"
+                                 FontSize="16"
+                                 IsEnabled="False"/>
+                        
+                        <TextBlock Text="Please confirm that you have read and understood all the instructions above:" 
+                                 Margin="0,10,0,5"
+                                 FontSize="16"
+                                 FontWeight="Bold"/>
+                        
+                        <CheckBox x:Name="confirmationCheckbox" 
+                                 Content="I confirm" 
+                                 Margin="0,0,0,10"
+                                 FontSize="16"
+                                 Checked="confirmationCheckbox_Checked"
+                                 Unchecked="confirmationCheckbox_Unchecked"/>
+
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,1,0,0" 
+                Padding="20">
+            <Grid>
+                <!-- Admin Exit Controls - COMMENTED OUT -->
+                <!-- <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Left" 
+                           VerticalAlignment="Center">
+                    <TextBlock Text="Admin Exit: " 
+                              FontWeight="SemiBold"
+                              Margin="0,0,10,0"/>
+                    <PasswordBox x:Name="adminPasswordBox" 
+                                Width="200"
+                                Margin="0,0,10,0"
+                                KeyDown="AdminPasswordBox_KeyDown"/>
+                    <Button Content="Exit" 
+                            Width="100" 
+                            Height="35"
+                            Background="#F44336"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="ExitButton_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel> -->
+
+                <!-- Start Exam Button -->
+                <Button x:Name="startExamButton" Content="Start Exam" 
+                        HorizontalAlignment="Right"
+                        Width="150" 
+                        Height="45"
+                        BorderThickness="0"
+                        IsEnabled="False"
+                        Click="StartExam_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="6">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="#2196F3"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#4682b4"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window> 

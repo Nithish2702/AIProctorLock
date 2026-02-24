@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Target framework for the project -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    
+    <!-- Set the application to use WPF -->
+    <UseWPF>true</UseWPF>
+
+     
+    <StartupObject>SafeExamBrowser.App</StartupObject>
+    
+    <!-- Set output type to WinExe -->
+    <OutputType>WinExe</OutputType>
+    
+    <!-- Define the version of the framework used -->
+    <LangVersion>latest</LangVersion>
+    
+    <!-- Set AssemblyName and RootNamespace -->
+    <AssemblyName>SafeExamBrowser</AssemblyName>
+    <RootNamespace>SafeExamBrowser</RootNamespace>
+    
+    <!-- Disable auto-generation of AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Windows App SDK Configuration -->
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\*.jpg" />
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <!-- <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.4.231115000" /> -->
+    <!-- <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.756" />
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.22621.756" /> -->
+    <PackageReference Include="Aforge" Version="2.2.5" />
+    <PackageReference Include="AForge.Video" Version="2.2.5" />
+    <PackageReference Include="AForge.Video.DirectShow" Version="2.2.5" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="Supabase" Version="1.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Windows.Compatibility" Version="8.0.0" />
+    <PackageReference Include="Video" Version="0.0.2" />
+    <PackageReference Include="MongoDB.Driver" Version="2.24.0" />
+    <PackageReference Include="supabase-csharp" Version="0.15.0" />
+    <PackageReference Include="Supabase.Storage" Version="2.0.0" />
+    <PackageReference Include="System.Net.WebSockets.Client" Version="4.3.2" />
+  </ItemGroup>
+</Project>

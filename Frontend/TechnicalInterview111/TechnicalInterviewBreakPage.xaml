@@ -1,0 +1,113 @@
+<Window x:Class="TechnicalInterview111.TechnicalInterviewBreakPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Technical Interview Complete" 
+        Height="600" 
+        Width="800"
+        WindowState="Maximized"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Background="#1a1a1a"
+        Loaded="Window_Loaded"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#00ff88"/>
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,20,0,30"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="MessageTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="40,10,40,10"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="ContinueButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#00ff88"/>
+            <Setter Property="Foreground" Value="#1a1a1a"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="30,15"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,30,0,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#00cc6a"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#00994d"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Main Content -->
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <!-- Success Icon -->
+            <Border Width="120" Height="120" 
+                    Background="#00ff88" 
+                    CornerRadius="60" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,0,0,30">
+                <TextBlock Text="✓" 
+                           FontSize="60" 
+                           FontWeight="Bold" 
+                           Foreground="#1a1a1a" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Title -->
+            <TextBlock Text="Technical Interview Complete!" 
+                       Style="{StaticResource TitleTextStyle}"/>
+
+            <!-- Messages -->
+            <TextBlock Text="You have successfully completed the technical interview round." 
+                       Style="{StaticResource MessageTextStyle}"/>
+            
+            <TextBlock Text="Your answers are being evaluated in the background." 
+                       Style="{StaticResource MessageTextStyle}"/>
+            
+            <TextBlock Text="You will now proceed to the HR interview round." 
+                       Style="{StaticResource MessageTextStyle}"/>
+
+            <!-- Continue Button -->
+            <Button x:Name="ContinueButton" 
+                    Content="Continue to HR Interview" 
+                    Style="{StaticResource ContinueButtonStyle}"
+                    Click="ContinueButton_Click"/>
+        </StackPanel>
+
+        <!-- Bottom Info -->
+        <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Margin="20">
+            <TextBlock Text="Please wait while we prepare your HR interview..." 
+                       Foreground="#888888" 
+                       FontSize="14" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,10"/>
+            <TextBlock Text="Do not close this window or use Alt+Tab" 
+                       Foreground="#666666" 
+                       FontSize="12" 
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window> 

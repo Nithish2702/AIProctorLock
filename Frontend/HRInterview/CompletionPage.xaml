@@ -1,0 +1,156 @@
+<Window x:Class="HRInterview.CompletionPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Interview Completed" 
+        Height="600" 
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Background="#1a1a1a">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2d2d2d" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Interview Process Completed" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="#4CAF50" 
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Thank you for completing your interview" 
+                           FontSize="16" 
+                           Foreground="#CCCCCC" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="40">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                
+                <!-- Success Icon -->
+                <Border Width="120" Height="120" 
+                        Background="#4CAF50" 
+                        CornerRadius="60" 
+                        Margin="0,0,0,30">
+                    <TextBlock Text="✓" 
+                               FontSize="60" 
+                               FontWeight="Bold" 
+                               Foreground="White" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Status Message -->
+                <TextBlock Text="All Interviews Successfully Completed!" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="#4CAF50" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,20"/>
+
+                <!-- Processing Message -->
+                <TextBlock Text="Processing your final responses..." 
+                           FontSize="16" 
+                           Foreground="#CCCCCC" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,30"/>
+
+                <!-- Loading Animation -->
+                <ProgressBar IsIndeterminate="True" 
+                             Height="4" 
+                             Width="300" 
+                             Margin="0,0,0,30"/>
+
+                <!-- Timer Display -->
+                <Border Background="#2d2d2d" 
+                        CornerRadius="10" 
+                        Padding="30,20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Application will close in:" 
+                                   FontSize="14" 
+                                   Foreground="#CCCCCC" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TimerText" 
+                                   Text="00:15" 
+                                   FontSize="32" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF9800" 
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Completion Info -->
+                <Border Background="#2d2d2d" 
+                        CornerRadius="10" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="What happens next:" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#CCCCCC" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,0,0,15"/>
+                        <TextBlock Text="• Your responses are being evaluated" 
+                                   FontSize="14" 
+                                   Foreground="#CCCCCC" 
+                                   HorizontalAlignment="Left" 
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="• Results will be sent to your email" 
+                                   FontSize="14" 
+                                   Foreground="#CCCCCC" 
+                                   HorizontalAlignment="Left" 
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="• You will be notified of next steps" 
+                                   FontSize="14" 
+                                   Foreground="#CCCCCC" 
+                                   HorizontalAlignment="Left" 
+                                   Margin="0,0,0,5"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Thank You Message -->
+                <TextBlock Text="Thank you for using ProctorLock Exam System!" 
+                           FontSize="16" 
+                           Foreground="#4CAF50" 
+                           HorizontalAlignment="Center" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Your interview session has been recorded and saved securely." 
+                           FontSize="14" 
+                           Foreground="#CCCCCC" 
+                           HorizontalAlignment="Center" 
+                           TextWrapping="Wrap" 
+                           MaxWidth="500"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#2d2d2d" Padding="20">
+            <StackPanel>
+                <TextBlock Text="ProctorLock Exam System" 
+                           FontSize="12" 
+                           Foreground="#888888" 
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Secure Interview Platform" 
+                           FontSize="10" 
+                           Foreground="#666666" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window> 

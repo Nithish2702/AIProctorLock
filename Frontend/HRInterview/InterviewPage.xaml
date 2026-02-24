@@ -1,0 +1,507 @@
+<Window x:Class="HRInterview.InterviewPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HR Interview" 
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        Background="#F8FAFC"
+        Topmost="True">
+
+    <Window.Resources>
+        <!-- Modern Color Palette -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#2563EB"/>
+        <SolidColorBrush x:Key="PrimaryLightColor" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#10B981"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#EF4444"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="TextPrimaryColor" Color="#1F2937"/>
+        <SolidColorBrush x:Key="TextSecondaryColor" Color="#6B7280"/>
+        <SolidColorBrush x:Key="BackgroundColor" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="CardBackgroundColor" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E5E7EB"/>
+
+        <!-- Drop Shadow Effects -->
+        <DropShadowEffect x:Key="CardShadow" 
+                         ShadowDepth="0" 
+                         BlurRadius="20" 
+                         Opacity="0.08"
+                         Color="#000000"/>
+        
+        <DropShadowEffect x:Key="HeaderShadow" 
+                         ShadowDepth="0" 
+                         BlurRadius="15" 
+                         Opacity="0.1"
+                         Color="#000000"/>
+
+        <!-- Button Styles -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="24,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Effect="{StaticResource CardShadow}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource PrimaryLightColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#D1D5DB"/>
+                                <Setter Property="Foreground" Value="#9CA3AF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource DangerColor}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#DC2626"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#B91C1C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource SecondaryColor}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#059669"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#047857"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBackgroundColor}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+
+        <!-- Text Styles -->
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <Style x:Key="SubHeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryColor}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="LineHeight" Value="24"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <!-- Icon Style -->
+        <Style x:Key="IconStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/> <!-- Header -->
+            <RowDefinition Height="*"/> <!-- Main Content -->
+            <RowDefinition Height="70"/> <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource CardBackgroundColor}" Effect="{StaticResource HeaderShadow}">
+            <Grid Margin="30,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Margin="0,0,12,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="InfoButton_Click"
+                                ToolTip="How to Attend the Interview:&#x0a;1. Ensure camera and microphone work properly&#x0a;2. Find a quiet environment with good lighting&#x0a;3. You have 30 seconds to read each question&#x0a;4. Recording starts automatically after reading time&#x0a;5. You have 1 minute to answer each question&#x0a;6. Speak clearly and confidently&#x0a;7. Interview ends after 2 minutes">
+                            <TextBlock Text="&#xE946;" 
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="24"
+                                       Foreground="{StaticResource PrimaryColor}"/>
+                        </Button>
+                        <TextBlock Text="HR Interview" Style="{StaticResource HeaderText}"/>
+                    </StackPanel>
+                    <TextBlock x:Name="timerText" 
+                             Text="Time Remaining: 45:00" 
+                             Foreground="{StaticResource TextSecondaryColor}" 
+                             FontSize="18" 
+                             FontWeight="Medium"
+                             Margin="36,8,0,0"
+                             FontFamily="Segoe UI"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Background="Transparent" 
+                            Padding="12,6" 
+                            Margin="0,0,12,0"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="LiveRecordingInfo_Click">
+                        <TextBlock Text="&#xE946;" 
+                                   FontFamily="Segoe MDL2 Assets" 
+                                   FontSize="16" 
+                                   Foreground="{StaticResource PrimaryColor}"/>
+                    </Button>
+                    <TextBlock Text="Live Recording" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Medium"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="30,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="450"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Side - Camera Feed -->
+            <Border Grid.Column="0" 
+                    Style="{StaticResource CardStyle}"
+                    Margin="0,0,20,0">
+                <Grid Margin="30">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+
+
+                    <Border Grid.Row="1" 
+                            Background="#F9FAFB" 
+                            CornerRadius="12"
+                            BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Image x:Name="cameraFeed" 
+                                   Stretch="Uniform" 
+                                   Margin="8"/>
+                            
+                            <!-- Camera Status Overlay -->
+                            <Border x:Name="cameraStatusOverlay"
+                                    Background="#80000000"
+                                    CornerRadius="12"
+                                    Visibility="Collapsed">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="&#xE946;" 
+                                               FontFamily="Segoe MDL2 Assets" 
+                                               FontSize="48" 
+                                               Foreground="White"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Camera Initializing..." 
+                                               Foreground="White" 
+                                               FontSize="16" 
+                                               FontWeight="Medium"
+                                               Margin="0,8,0,0"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Camera Controls -->
+                  
+                </Grid>
+            </Border>
+
+            <!-- Right Side - Question and Controls -->
+            <StackPanel Grid.Column="1">
+                <!-- Question Card -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <Grid Margin="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Question Number -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="Question " 
+                                       Foreground="{StaticResource TextSecondaryColor}"
+                                       FontSize="16"
+                                       FontWeight="Medium"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,6,0"/>
+                            <TextBlock x:Name="questionNumberText"
+                                       Text="1 of 5" 
+                                       Foreground="{StaticResource PrimaryColor}"
+                                       FontWeight="Bold"
+                                       FontSize="24"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Question Text -->
+                        <Border Grid.Row="1" 
+                                Background="#F8FAFC"
+                                CornerRadius="10"
+                                Padding="15,12"
+                                Margin="0,8,0,0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="200">
+                            <TextBlock x:Name="questionText" 
+                                     Text="Question will appear here..."
+                                     FontSize="18"
+                                         FontWeight="Medium"
+                                         Foreground="{StaticResource TextPrimaryColor}"
+                                         FontFamily="Segoe UI"
+                                         LineHeight="26"
+                                         TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                        </Border>
+
+                        <!-- Reading Timer (Tiny minimal box) -->
+                        <Border Grid.Row="2" 
+                                Background="{StaticResource PrimaryColor}"
+                                CornerRadius="6"
+                                Padding="10,5"
+                                HorizontalAlignment="Center"
+                                Margin="0,15,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⏱️" 
+                                           FontSize="12"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,5,0"/>
+                                <TextBlock x:Name="readingTimeText" 
+                                           Text="30" 
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="s" 
+                                           FontSize="10"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"
+                                           Margin="2,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Recording Controls -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,0">
+                    <Grid Margin="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="Voice Response" 
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryColor}"/>
+                        </StackPanel>
+
+                        <!-- Recording Status -->
+                        <Border Grid.Row="1" 
+                                x:Name="recordingStatusBorder"
+                                Background="Transparent" 
+                                CornerRadius="6" 
+                                Padding="12,8"
+                                Margin="0,0,0,15">
+                            <TextBlock x:Name="recordingStatusText"
+                                       Text="Recording will start automatically" 
+                                       Foreground="{StaticResource TextSecondaryColor}"
+                                       FontWeight="Medium"
+                                       FontSize="14"/>
+                        </Border>
+
+                        <!-- Recording Progress -->
+                        <Grid Grid.Row="2" Margin="0,0,0,15">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="Recording Progress" 
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontWeight="Medium"
+                                           FontSize="13"/>
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="recordingTimeText" 
+                                           Text="0:00 / 1:00" 
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryColor}"/>
+                            </Grid>
+
+                            <ProgressBar Grid.Row="1"
+                                       x:Name="recordingProgress" 
+                                       Height="10" 
+                                       Maximum="60" 
+                                       Value="0"
+                                       Background="#E5E7EB"
+                                       Foreground="{StaticResource SecondaryColor}"
+                                       BorderThickness="0"/>
+                        </Grid>
+
+                        <!-- Recording Buttons -->
+                        <Grid Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Start Recording Button (Hidden during reading phase) -->
+                            <Button Grid.Column="0"
+                                x:Name="startRecordingButton"
+                                Style="{StaticResource SuccessButton}"
+                                    Height="45"
+                                    FontSize="16"
+                                    Click="StartRecording_Click"
+                                    Visibility="Collapsed"
+                                    Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE720;" 
+                                           FontFamily="Segoe MDL2 Assets" 
+                                               FontSize="20" 
+                                           Foreground="White"
+                                               Margin="0,0,6,0"/>
+                                <TextBlock Text="Start Recording" 
+                                           Foreground="White" 
+                                               FontSize="16"/>
+                            </StackPanel>
+                        </Button>
+
+                            <!-- Stop Recording Button -->
+                            <Button Grid.Column="1"
+                                    x:Name="stopRecordingButton"
+                                    Height="35"
+                                    FontSize="12"
+                                    Click="StopRecording_Click"
+                                    Visibility="Collapsed"
+                                    Margin="8,0,0,0"
+                                    Background="#EF4444"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontWeight="Medium"
+                                    Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="18"
+                                                Effect="{StaticResource CardShadow}">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"
+                                                            Margin="12,6"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#DC2626"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter Property="Background" Value="#B91C1C"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <TextBlock Text="Stop" 
+                                           FontWeight="SemiBold"/>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource CardBackgroundColor}" 
+                BorderBrush="{StaticResource BorderColor}" 
+                BorderThickness="0,1,0,0"
+                Effect="{StaticResource HeaderShadow}">
+            <Grid Margin="30,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="statusText" 
+                              Text="Reading time will begin shortly..." 
+                              Foreground="{StaticResource TextSecondaryColor}"
+                              FontWeight="Medium"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="helpButton"
+                            Content="Help" 
+                            Background="Transparent"
+                            Foreground="{StaticResource PrimaryColor}"
+                            FontWeight="Medium"
+                            FontSize="14"
+                            BorderThickness="1"
+                            BorderBrush="{StaticResource PrimaryColor}"
+                            Padding="15,8"
+                            Height="45"
+                            Cursor="Hand"
+                            Click="HelpButton_Click"
+                            Margin="0,0,10,0"/>
+                    <Button Content="End Interview" 
+                            Style="{StaticResource DangerButton}"
+                            Width="140"
+                            Height="45"
+                            Padding="15,8"
+                            FontSize="14"
+                            Click="EndInterview_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window> 

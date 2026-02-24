@@ -1,0 +1,14 @@
+speechrecognition
+noisereduce
+numpy
+groq
+openpyxl
+python-dotenv
+tenacity
+python-docx
+webrtcvad
+librosa
+resampy
+pandas
+pyaudio
+email-validator
