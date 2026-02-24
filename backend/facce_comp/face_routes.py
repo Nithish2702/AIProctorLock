@@ -11,16 +11,20 @@ import tempfile
 import os
 from typing import Optional
 import logging
+from dotenv import load_dotenv
 
 from fastapi import APIRouter
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Load environment variables from .env
+load_dotenv()
+
 face_router = APIRouter(prefix="/face", tags=["Face Comparison"])
 
-# MongoDB configuration
-MONGODB_URL = "mongodb+srv://root:root@cluster0.p4blxwp.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+# MongoDB configuration (from .env)
+MONGODB_URL = os.getenv("MONGO_URI")
 DATABASE_NAME = "ProctorLockExamNext"
 COLLECTION_NAME = "users"
 
